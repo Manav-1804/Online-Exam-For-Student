@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% block title %}Detailed Result Analysis{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5 mt-4">
+        <h1 class="fw-bold animated text-uppercase tracking-widest display-5">Performance Breakdown</h1>
+        <p class="lead text-white-50">Deep dive into your assessment for <strong>{{ result.subject.name }}</strong></p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <!-- Results Summary Card -->
+        <div class="glass-card animated p-4 mb-5 text-center shadow-lg result-summary-card">
+            <h4 class="text-info text-uppercase small fw-bold tracking-wider mb-2">Final Achievement</h4>
+            <div class="display-4 fw-bold text-white mb-2">{{ result.formatted_score }}</div>
+            <div class="text-white-50 small fw-medium">{{ result.date|date:"F d, Y • H:i" }}</div>
+        </div>
+
+        {% for a in answers %}
+        <div
+            class="glass-card animated mb-4 p-0 overflow-hidden border-start border-4 {% if a.is %}border-success{% else %}border-danger{% endif %} shadow-sm">
+            <div class="p-4 body-card-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold text-info mb-0 lh-1 tracking-tight">QUESTION {{ forloop.counter }}</h5>
+                    {% if a.is %}
+                    <span class="badge bg-success text-white px-3 py-2 shadow-sm border-0">CORRECT</span>
+                    {% else %}
+                    <span class="badge bg-danger text-white px-3 py-2 shadow-sm border-0">INCORRECT</span>
+                    {% endif %}
+                </div>
+
+                <!-- Question Text Section -->
+                <div
+                    class="question-container mb-4 p-3 rounded-3 bg-dark bg-opacity-40 border border-white border-opacity-10 shadow-inner">
+                    <p class="lead text-white mb-0" style="white-space: pre-wrap; font-size: 1.1rem; line-height: 1.6;">
+                        {{ a.q }}</p>
+                </div>
+
+                <!-- Options Grid - High Contrast Focus -->
+                <div class="options-grid row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div
+                            class="option-box p-3 rounded-3 border {% if a.s == a.o1 %}active-selection{% else %}inactive-option{% endif %}">
+                            <span
+                                class="badge bg-dark bg-opacity-30 text-info border border-info border-opacity-20 mb-2">Option
+                                A</span>
+                            <div class="option-content text-white">{{ a.o1 }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div
+                            class="option-box p-3 rounded-3 border {% if a.s == a.o2 %}active-selection{% else %}inactive-option{% endif %}">
+                            <span
+                                class="badge bg-dark bg-opacity-30 text-info border border-info border-opacity-20 mb-2">Option
+                                B</span>
+                            <div class="option-content text-white">{{ a.o2 }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div
+                            class="option-box p-3 rounded-3 border {% if a.s == a.o3 %}active-selection{% else %}inactive-option{% endif %}">
+                            <span
+                                class="badge bg-dark bg-opacity-30 text-info border border-info border-opacity-20 mb-2">Option
+                                C</span>
+                            <div class="option-content text-white">{{ a.o3 }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div
+                            class="option-box p-3 rounded-3 border {% if a.s == a.o4 %}active-selection{% else %}inactive-option{% endif %}">
+                            <span
+                                class="badge bg-dark bg-opacity-30 text-info border border-info border-opacity-20 mb-2">Option
+                                D</span>
+                            <div class="option-content text-white">{{ a.o4 }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selection Analysis Section -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div
+                            class="status-panel p-3 rounded-3 {% if a.is %}bg-success-panel{% else %}bg-danger-panel{% endif %} border-1 border-opacity-20">
+                            <small class="text-uppercase fw-bold d-block mb-1 tracking-widest label-opacity">Your
+                                Selection</small>
+                            <span class="fw-bold text-white lh-base h6 mb-0">{{ a.s }}</span>
+                        </div>
+                    </div>
+                    {% if not a.is %}
+                    <div class="col-md-6">
+                        <div class="status-panel p-3 rounded-3 bg-correct-panel border-1 border-opacity-20">
+                            <small class="text-uppercase fw-bold d-block mb-1 tracking-widest label-opacity">Correct
+                                Answer</small>
+                            <span class="fw-bold text-white lh-base h6 mb-0">{{ a.c }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="text-center mt-5 mb-5">
+            <a href="{% url 'result_history' %}"
+                class="btn btn-outline-light rounded-pill px-5 shadow-sm transition-all py-3 fw-bold">
+                <i class="fas fa-arrow-left me-2"></i> Return to History
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* High Contrast Refinements */
+    .option-box {
+        transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .active-selection {
+        background: rgba(79, 172, 254, 0.15) !important;
+        border: 1px solid rgba(79, 172, 254, 0.5) !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transform: scale(1.02);
+    }
+
+    .inactive-option {
+        background: rgba(0, 0, 0, 0.45) !important;
+    }
+
+    .option-content {
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .label-opacity {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.7rem;
+    }
+
+    .bg-success-panel {
+        background-color: rgba(25, 135, 84, 0.25);
+        border: 1px solid rgba(25, 135, 84, 0.4);
+    }
+
+    .bg-danger-panel {
+        background-color: rgba(220, 53, 69, 0.25);
+        border: 1px solid rgba(220, 53, 69, 0.4);
+    }
+
+    .bg-correct-panel {
+        background-color: rgba(13, 202, 240, 0.15);
+        border: 1px solid rgba(13, 202, 240, 0.4);
+    }
+
+    .shadow-inner {
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .result-summary-card {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+</style>
+{% endblock %}

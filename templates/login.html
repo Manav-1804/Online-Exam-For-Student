@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="glass-card animated">
+            <h2 class="text-center mb-4 fw-bold text-uppercase tracking-wider">Welcome Back</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label small text-white-50">Username</label>
+                    {{ form.username }}
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small text-white-50">Password</label>
+                    {{ form.password }}
+                </div>
+                <button type="submit" class="btn btn-premium w-100 py-3 shadow-lg">Login Now</button>
+            </form>
+            <p class="text-center mt-4 mb-0">Don't have an account? <a href="{% url 'register' %}"
+                    class="text-info fw-bold text-decoration-none">Register</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

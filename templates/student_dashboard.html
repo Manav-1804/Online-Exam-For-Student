@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5 mt-4">
+        <h1 class="fw-bold animated text-uppercase tracking-widest display-5">Student Portal</h1>
+        <p class="lead text-white-50">Empower your future with knowledge and excellence.</p>
+    </div>
+</div>
+
+<div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+        <div class="glass-card text-center h-100">
+            <div class="mb-4 d-inline-block p-4 rounded-circle bg-info bg-opacity-10">
+                <i class="fas fa-file-signature fa-4x text-info"></i>
+            </div>
+            <h3 class="fw-bold mb-3">Take Exam</h3>
+            <p class="text-white-50 mb-4">Start your assessment journey now and prove your skills.</p>
+            <a href="{% url 'student_exams' %}" class="btn btn-premium w-100 py-3 mt-auto shadow-lg">Begin Now</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card text-center h-100">
+            <div class="mb-4 d-inline-block p-4 rounded-circle bg-warning bg-opacity-10">
+                <i class="fas fa-history fa-4x text-warning"></i>
+            </div>
+            <h3 class="fw-bold mb-3">Result History</h3>
+            <p class="text-white-50 mb-4">Review your academic milestones and track progress.</p>
+            <a href="{% url 'result_history' %}" class="btn btn-premium w-100 py-3 mt-auto shadow-lg">View History</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card text-center h-100">
+            <div class="mb-4 d-inline-block p-4 rounded-circle bg-success bg-opacity-10">
+                <i class="fas fa-medal fa-4x text-success"></i>
+            </div>
+            <h3 class="fw-bold mb-3">Certificates</h3>
+            <p class="text-white-50 mb-4">Download your achievements and share your success.</p>
+            <a href="{% url 'result_history' %}" class="btn btn-premium w-100 py-3 mt-auto shadow-lg">Download</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+﻿{% extends 'base.html' %}
+{% block title %}Examination | {{ subject.name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-9">
+        <div class="glass-card animated shadow-2xl overflow-visible">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-white border-opacity-10 pb-3">
+                <h2 class="fw-bold text-uppercase tracking-wider mb-0 text-info">{{ subject.name }} Assessment</h2>
+                <div class="timer-box bg-danger bg-opacity-20 border border-danger border-opacity-30 rounded-pill px-4 py-2">
+                    <i class="fas fa-clock-rotate-left me-2"></i><span id="timer">60</span>s
+                </div>
+            </div>
+
+            <div class="progress mb-4" style="height:6px; background:rgba(255,255,255,0.1); border-radius:10px;">
+                <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%; background: linear-gradient(90deg,#4facfe,#00f2fe); transition: width 0.4s ease; border-radius:10px;"></div>
+            </div>
+
+            <form id="examForm" method="POST" action="{% url 'submit_exam' subject.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="total_questions" value="{{ questions|length }}">
+                {% for question in questions %}
+                <div class="question-container" id="q-{{ forloop.counter }}" style="display: {% if forloop.first %}block{% else %}none{% endif %};">
+                    <div class="mb-4">
+                        <span class="badge bg-primary px-3 py-2 rounded-pill mb-3 small opacity-75">Question {{ forloop.counter }} of {{ questions|length }}</span>
+                        <h4 class="fw-medium lh-base text-white-90">{{ question.question_text }}</h4>
+                    </div>
+                    <div class="options-grid mt-4">
+                        <div class="form-check custom-option mb-3 p-3 rounded-4 glass-hover transition-all border border-white border-opacity-10">
+                            <input class="form-check-input ms-0 me-3 mt-1" type="radio" name="q{{ question.id }}" id="q{{ question.id }}_1" value="1">
+                            <label class="form-check-label w-100 cursor-pointer" for="q{{ question.id }}_1">{{ question.option1 }}</label>
+                        </div>
+                        <div class="form-check custom-option mb-3 p-3 rounded-4 glass-hover transition-all border border-white border-opacity-10">
+                            <input class="form-check-input ms-0 me-3 mt-1" type="radio" name="q{{ question.id }}" id="q{{ question.id }}_2" value="2">
+                            <label class="form-check-label w-100 cursor-pointer" for="q{{ question.id }}_2">{{ question.option2 }}</label>
+                        </div>
+                        <div class="form-check custom-option mb-3 p-3 rounded-4 glass-hover transition-all border border-white border-opacity-10">
+                            <input class="form-check-input ms-0 me-3 mt-1" type="radio" name="q{{ question.id }}" id="q{{ question.id }}_3" value="3">
+                            <label class="form-check-label w-100 cursor-pointer" for="q{{ question.id }}_3">{{ question.option3 }}</label>
+                        </div>
+                        <div class="form-check custom-option mb-3 p-3 rounded-4 glass-hover transition-all border border-white border-opacity-10">
+                            <input class="form-check-input ms-0 me-3 mt-1" type="radio" name="q{{ question.id }}" id="q{{ question.id }}_4" value="4">
+                            <label class="form-check-label w-100 cursor-pointer" for="q{{ question.id }}_4">{{ question.option4 }}</label>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="mt-5 d-flex justify-content-between align-items-center">
+                    <p class="text-white-50 small mb-0"><i class="fas fa-info-circle me-1 opacity-50"></i>Select an answer, then click Next.</p>
+                    <button type="button" id="nextBtn" class="btn btn-premium px-4 py-2" onclick="nextQuestion()">Next <i class="fas fa-arrow-right ms-1"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .glass-hover:hover { background: rgba(255,255,255,0.05); transform: translateX(6px); transition: all 0.2s ease; }
+    .custom-option:has(input:checked) { background: rgba(79,172,254,0.2); border-color: #4facfe !important; }
+    .cursor-pointer { cursor: pointer; }
+    .question-container { animation: fadeSlide 0.3s ease; }
+    @keyframes fadeSlide { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:translateY(0); } }
+</style>
+
+<script>
+    let currentQuestion = 1;
+    const totalQuestions = {{ questions|length }};
+    let timeLeft = 60;
+    const timerElement = document.getElementById('timer');
+    const form = document.getElementById('examForm');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressBar = document.getElementById('progressBar');
+
+    function updateProgress() { progressBar.style.width = (((currentQuestion-1)/totalQuestions)*100)+'%'; }
+    function updateNextBtn() { if(currentQuestion>=totalQuestions){ nextBtn.innerHTML='Submit <i class="fas fa-paper-plane ms-1"></i>'; } }
+
+    function startTimer() {
+        timeLeft = 60;
+        timerElement.innerText = timeLeft;
+        const t = setInterval(()=>{ timeLeft--; timerElement.innerText=timeLeft; if(timeLeft<=0){clearInterval(t);nextQuestion();} },1000);
+        return t;
+    }
+
+    let activeTimer = startTimer();
+    updateProgress();
+
+    function nextQuestion() {
+        clearInterval(activeTimer);
+        document.getElementById('q-'+currentQuestion).style.display='none';
+        currentQuestion++;
+        if(currentQuestion<=totalQuestions){
+            const d=document.getElementById('q-'+currentQuestion);
+            d.style.display='block';
+            d.classList.add('animated');
+            updateProgress();
+            updateNextBtn();
+            activeTimer=startTimer();
+        } else {
+            progressBar.style.width='100%';
+            form.submit();
+        }
+    }
+    updateNextBtn();
+</script>
+{% endblock %}

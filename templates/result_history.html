@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Result History{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5 mt-4">
+        <h1 class="fw-bold animated text-uppercase tracking-widest display-5">Your Achievements</h1>
+        <p class="lead text-white-50">A record of your academic excellence.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="glass-card animated">
+            {% if results %}
+            <div class="table-responsive">
+                <table class="table table-hover text-white align-middle">
+                    <thead class="text-info text-uppercase small tracking-wider">
+                        <tr>
+                            <th class="border-0">Subject</th>
+                            <th class="border-0">Score</th>
+                            <th class="border-0 text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                        <tr class="transition-all">
+                            <td class="border-0 py-3 fw-bold">{{ result.subject.name }}</td>
+                            <td class="border-0 py-3">
+                                <span class="badge bg-info p-2 rounded-3">{{ result.formatted_score }}</span>
+                            </td>
+                            <td class="border-0 py-3 text-end">
+                                <a href="{% url 'detailed_result' result.id %}"
+                                    class="btn btn-outline-info btn-sm me-2">
+                                    <i class="fas fa-list-ul me-1"></i> Details
+                                </a>
+                                <a href="{% url 'download_certificate' result.id %}" class="btn btn-premium btn-sm">
+                                    <i class="fas fa-download me-1"></i> Certificate
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-award fa-4x text-white-20 mb-3"></i>
+                <p class="lead">No exams taken yet. Start your first journey today!</p>
+                <a href="{% url 'student_exams' %}" class="btn btn-premium mt-3">Browse Exams</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

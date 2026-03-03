@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5 mt-4">
+        <h1 class="fw-bold animated text-uppercase tracking-widest display-5">Faculty Control Panel</h1>
+        <p class="lead text-white-50">Manage your course excellence with advanced tools.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="glass-card text-center h-100">
+            <div class="mb-4 d-inline-block p-3 rounded-circle bg-info bg-opacity-10">
+                <i class="fas fa-folder-plus fa-3x text-info"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Add Course</h4>
+            <p class="small text-white-50 mb-4">Initialize new academic tracks.</p>
+            <a href="{% url 'add_course' %}" class="btn btn-premium btn-sm w-100 mt-auto">Go</a>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card text-center h-100">
+            <div class="mb-4 d-inline-block p-3 rounded-circle bg-warning bg-opacity-10">
+                <i class="fas fa-book fa-3x text-warning"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Add Subject</h4>
+            <p class="small text-white-50 mb-4">Define specialized curricula.</p>
+            <a href="{% url 'add_subject' %}" class="btn btn-premium btn-sm w-100 mt-auto">Go</a>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card text-center h-100">
+            <div class="mb-4 d-inline-block p-3 rounded-circle bg-success bg-opacity-10">
+                <i class="fas fa-question-circle fa-3x text-success"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Add Questions</h4>
+            <p class="small text-white-50 mb-4">Create challenging MCQs.</p>
+            <a href="{% url 'add_question' %}" class="btn btn-premium btn-sm w-100 mt-auto">Go</a>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card text-center h-100">
+            <div class="mb-4 d-inline-block p-3 rounded-circle bg-danger bg-opacity-10">
+                <i class="fas fa-poll fa-3x text-danger"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Student Results</h4>
+            <p class="small text-white-50 mb-4">Analyze academic progress.</p>
+            <a href="{% url 'view_results' %}" class="btn btn-premium btn-sm w-100 mt-auto">Go</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

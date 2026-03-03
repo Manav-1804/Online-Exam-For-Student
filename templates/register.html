@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="glass-card animated">
+            <h2 class="text-center mb-4 fw-bold text-uppercase tracking-wider">Create Account</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label small text-white-50">Username</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label small text-white-50">Email</label>
+                        {{ form.email }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small text-white-50">Select Role</label>
+                    {{ form.role }}
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label small text-white-50">Password</label>
+                        {{ form.password }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label small text-white-50">Confirm Password</label>
+                        {{ form.confirm_password }}
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-premium w-100 mt-3 py-3 shadow-lg">Register Now</button>
+            </form>
+            <p class="text-center mt-4 mb-0">Already have an account? <a href="{% url 'login' %}"
+                    class="text-info fw-bold text-decoration-none">Login</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

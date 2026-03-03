@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Available Exams{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5 mt-4">
+        <h1 class="fw-bold animated text-uppercase tracking-widest display-5">Available Assessments</h1>
+        <p class="lead text-white-50">Choose your subject and start your journey towards excellence.</p>
+    </div>
+</div>
+
+<div class="row g-4 justify-content-center">
+    {% if subjects %}
+    {% for subject in subjects %}
+    <div class="col-md-4">
+        <div class="glass-card text-center h-100 animated" style="animation-delay: {{ forloop.counter0|add:0.2 }}s;">
+            <div class="mb-4 d-inline-block p-4 rounded-circle bg-primary bg-opacity-10">
+                <i class="fas fa-book-open fa-3x text-primary"></i>
+            </div>
+            <h3 class="fw-bold mb-3">{{ subject.name }}</h3>
+            <p class="text-white-50 mb-2 small italic">Course: {{ subject.course.name }}</p>
+            <div class="timer-badge mb-4 d-inline-block px-3 py-1 rounded-pill bg-white bg-opacity-10 small">
+                <i class="fas fa-stopwatch me-1"></i> 1 Minute per Question
+            </div>
+            <a href="{% url 'start_exam' subject.id %}" class="btn btn-premium w-100 py-3 mt-auto shadow-lg">Start
+                Examination</a>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="col-md-8">
+        <div class="glass-card text-center py-5 animated">
+            <i class="fas fa-hourglass-start fa-4x text-white-20 mb-3"></i>
+            <h4 class="fw-bold">No Exams Currently Available</h4>
+            <p class="text-white-50">Please check back later or contact your faculty for schedules.</p>
+            <a href="{% url 'dashboard' %}" class="btn btn-premium btn-sm mt-3 px-4">Return Dashboard</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

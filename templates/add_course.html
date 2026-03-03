@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Add Course{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="glass-card animated">
+            <h2 class="text-center mb-4 fw-bold text-uppercase tracking-wider">Add New Course</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="form-label small text-white-50">Course Name</label>
+                    {{ form.name }}
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small text-white-50">Description</label>
+                    {{ form.description }}
+                </div>
+                <button type="submit" class="btn btn-premium w-100 py-3 shadow-lg">Create Course</button>
+            </form>
+            <div class="text-center mt-4">
+                <a href="{% url 'dashboard' %}" class="text-white-50 small text-decoration-none">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
