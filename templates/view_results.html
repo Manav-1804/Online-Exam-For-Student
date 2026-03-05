@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+﻿{% extends 'base.html' %}
 {% block title %}Student Results{% endblock %}
 {% block content %}
 <div class="row">
@@ -7,7 +7,6 @@
         <p class="lead text-white-50">Comprehensive overview of student academic standing.</p>
     </div>
 </div>
-
 <div class="row justify-content-center">
     <div class="col-md-11">
         <div class="glass-card animated shadow-2xl">
@@ -29,8 +28,9 @@
                             </td>
                             <td class="border-0 py-3">{{ result.subject.name }}</td>
                             <td class="border-0 py-3 text-center">
-                                <span class="badge rounded-pill bg-primary px-3 py-2 shadow-sm">{{
-                                    result.formatted_score }}</span>
+                                <span class="badge rounded-pill bg-primary px-3 py-2 shadow-sm">
+                                    {{ result.formatted_score }}
+                                </span>
                             </td>
                         </tr>
                         {% endfor %}
